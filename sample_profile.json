@@ -1,0 +1,12 @@
+{
+  "name": "Aman Sharma",
+  "branch": "CSE",
+  "cgpa": 7.8,
+  "skills": ["Python", "Java", "Basic HTML/CSS"],
+  "projects": ["Personal blog website"],
+  "interests": ["web dev", "cloud computing"],
+  "target_role": "SDE",
+  "placement_goal": "dream",
+  "weak_areas": ["dsa", "aptitude"],
+  "time_available_per_day": 4
+}
