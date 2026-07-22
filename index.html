@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 LPU AI Placement Mentor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar container -->
+        <aside class="sidebar">
+            <h3 class="sidebar-title">Student Profile</h3>
+            <form id="profile-form">
+                <!-- Name -->
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" value="Aman Sharma" required>
+                </div>
+                
+                <!-- Branch -->
+                <div class="form-group">
+                    <label for="branch">Branch / Department</label>
+                    <select id="branch">
+                        <option value="CSE">CSE</option>
+                        <option value="IT">IT</option>
+                        <option value="ECE">ECE</option>
+                        <option value="EE">EE</option>
+                        <option value="Mechanical">Mechanical</option>
+                        <option value="MCA">MCA</option>
+                        <option value="BCA">BCA</option>
+                        <option value="MBA">MBA</option>
+                    </select>
+                </div>
+                
+                <!-- CGPA -->
+                <div class="form-group">
+                    <label for="cgpa">CGPA (Current): <span id="cgpa-val">7.8</span></label>
+                    <input type="range" id="cgpa" min="4.0" max="10.0" value="7.8" step="0.1">
+                </div>
+                
+                <!-- Searchable Skills -->
+                <div class="form-group">
+                    <label>Skills</label>
+                    <div class="multiselect-container" id="skills-multiselect">
+                        <div class="tags-input-container">
+                            <div class="tags-wrapper"></div>
+                            <input type="text" class="search-input" placeholder="Search skills...">
+                        </div>
+                        <div class="dropdown-list"></div>
+                    </div>
+                    <input type="text" id="custom-skills" placeholder="Custom skills (comma separated)">
+                </div>
+
+                <!-- Projects -->
+                <div class="form-group">
+                    <label for="projects">Projects (Comma separated)</label>
+                    <textarea id="projects" rows="2">Personal blog website, Student Database App</textarea>
+                </div>
+
+                <!-- Searchable Interests -->
+                <div class="form-group">
+                    <label>Interests</label>
+                    <div class="multiselect-container" id="interests-multiselect">
+                        <div class="tags-input-container">
+                            <div class="tags-wrapper"></div>
+                            <input type="text" class="search-input" placeholder="Search interests...">
+                        </div>
+                        <div class="dropdown-list"></div>
+                    </div>
+                    <input type="text" id="custom-interests" placeholder="Custom interests (comma separated)">
+                </div>
+
+                <!-- Target Role -->
+                <div class="form-group">
+                    <label for="target-role">Target Role</label>
+                    <select id="target-role">
+                        <option value="SDE">SDE</option>
+                        <option value="Frontend Developer">Frontend Developer</option>
+                        <option value="Backend Developer">Backend Developer</option>
+                        <option value="Full Stack Developer">Full Stack Developer</option>
+                        <option value="Data Scientist">Data Scientist</option>
+                        <option value="Data Analyst">Data Analyst</option>
+                        <option value="Machine Learning Engineer">Machine Learning Engineer</option>
+                        <option value="DevOps Engineer">DevOps Engineer</option>
+                        <option value="Cloud Engineer">Cloud Engineer</option>
+                        <option value="Cyber Security Analyst">Cyber Security Analyst</option>
+                        <option value="QA / Testing Engineer">QA / Testing Engineer</option>
+                        <option value="Systems Engineer">Systems Engineer</option>
+                        <option value="Other">Other (Specify below)</option>
+                    </select>
+                    <input type="text" id="custom-role" class="hidden" placeholder="Specify custom role...">
+                </div>
+
+                <!-- Placement Goal -->
+                <div class="form-group">
+                    <label for="placement-goal">Placement Goal</label>
+                    <select id="placement-goal">
+                        <option value="dream">Dream (10+ LPA)</option>
+                        <option value="highest package">Highest Package</option>
+                        <option value="core job">Core Job</option>
+                        <option value="safe job">Safe Job (3-5 LPA)</option>
+                    </select>
+                </div>
+
+                <!-- Searchable Weak Areas -->
+                <div class="form-group">
+                    <label>Weak Areas</label>
+                    <div class="multiselect-container" id="weak-areas-multiselect">
+                        <div class="tags-input-container">
+                            <div class="tags-wrapper"></div>
+                            <input type="text" class="search-input" placeholder="Search weak areas...">
+                        </div>
+                        <div class="dropdown-list"></div>
+                    </div>
+                    <input type="text" id="custom-weak-areas" placeholder="Custom weak areas (comma separated)">
+                </div>
+
+                <!-- Available Time -->
+                <div class="form-group">
+                    <label for="time-available">Available Prep Time (Hours/Day): <span id="time-val">4</span></label>
+                    <input type="range" id="time-available" min="1" max="16" value="4">
+                </div>
+
+                <button type="submit" class="submit-btn" id="generate-btn">Generate Strategy & Roadmap</button>
+            </form>
+        </aside>
+
+        <!-- Main Display Content -->
+        <main class="main-content">
+            <div class="title-banner">
+                <h1>🎓 LPU AI Placement Mentor</h1>
+                <p>Personalized Campus Placement Preparation Strategy & Roadmap System</p>
+            </div>
+
+            <!-- Loader Indicator -->
+            <div id="loader" class="loader-container hidden">
+                <div class="spinner"></div>
+                <p>Analyzing profile and generating LPU placement strategy...</p>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div id="dashboard" class="dashboard-area hidden">
+                <!-- Top Summary Cards -->
+                <div class="top-row">
+                    <div class="dashboard-card card-summary">
+                        <div class="card-title">🎯 Student Summary</div>
+                        <div class="summary-details">
+                            <p><b>Name:</b> <span id="sum-name">Aman Sharma</span></p>
+                            <p><b>Target:</b> <span id="sum-role">SDE</span> (<span id="sum-goal">DREAM</span>)</p>
+                            <p><b>CGPA:</b> <span id="sum-cgpa">7.8</span> / 10.0</p>
+                            <p><b>Daily Prep Time:</b> <span id="sum-time">4</span> Hours/Day</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card card-shortcuts">
+                        <div class="card-title">🚀 Placement Shortcuts</div>
+                        <ul>
+                            <li><b>Project-First Learning:</b> Learn complex concepts by building projects directly rather than reading documentation.</li>
+                            <li><b>Mock Interview Loop:</b> Complete 1 mock interview weekly to reveal critical knowledge gaps.</li>
+                            <li><b>Reverse Prep:</b> Target recent company-specific question sheets immediately.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Company Tier Lists -->
+                <h3>🏢 Tiered Company Recommendations</h3>
+                <div class="tiers-row">
+                    <div class="dashboard-card tier-card tier-dream">
+                        <div class="card-title" style="color: #f37021;">🔥 Dream Tier (10+ LPA)</div>
+                        <ul id="dream-companies"></ul>
+                    </div>
+                    <div class="dashboard-card tier-card tier-reach">
+                        <div class="card-title" style="color: #ff9f43;">📈 Reach Tier (5-10 LPA)</div>
+                        <ul id="reach-companies"></ul>
+                    </div>
+                    <div class="dashboard-card tier-card tier-safe">
+                        <div class="card-title" style="color: #1dd1a1;">🛡️ Safe Tier (3-5 LPA)</div>
+                        <ul id="safe-companies"></ul>
+                    </div>
+                </div>
+
+                <!-- Tabs navigation -->
+                <div class="tabs-nav">
+                    <button class="tab-btn active" data-tab="tab-roadmap">📅 Weekly Roadmap</button>
+                    <button class="tab-btn" data-tab="tab-skills">📚 Skill Gap & Aptitude</button>
+                    <button class="tab-btn" data-tab="tab-resume">📝 Resume & Interview Strategy</button>
+                    <button class="tab-btn" data-tab="tab-schedule">⚡ Daily Schedule</button>
+                </div>
+
+                <!-- Tab content areas -->
+                <div class="tab-content-wrapper">
+                    <!-- Tab 1: Roadmap -->
+                    <div class="tab-content active" id="tab-roadmap">
+                        <h3>🚀 Step-by-Step Personalized Learning Roadmap</h3>
+                        <div id="roadmap-list"></div>
+                    </div>
+
+                    <!-- Tab 2: Skill Gaps -->
+                    <div class="tab-content" id="tab-skills">
+                        <div class="split-row">
+                            <div class="split-col">
+                                <h3>🔍 Skill Gap Analysis</h3>
+                                <div id="skill-gap-list" class="dashboard-card list-card"></div>
+                            </div>
+                            <div class="split-col">
+                                <h3>🧠 Aptitude Preparation Plan</h3>
+                                <div class="dashboard-card" id="aptitude-card">
+                                    <div class="card-title">Daily Practice Focus</div>
+                                    <p id="apt-daily-desc"></p>
+                                    <b>Critical Topics to Master:</b>
+                                    <ul id="apt-topics-list"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Resume & Interview -->
+                    <div class="tab-content" id="tab-resume">
+                        <div class="split-row">
+                            <div class="split-col">
+                                <h3>📄 Resume Improvement Suggestions</h3>
+                                <div class="dashboard-card list-card">
+                                    <ul id="resume-suggestions"></ul>
+                                </div>
+                            </div>
+                            <div class="split-col">
+                                <h3>🎙️ Interview Strategy & Tips</h3>
+                                <div class="dashboard-card list-card">
+                                    <ul id="interview-tips"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 4: Schedule -->
+                    <div class="tab-content" id="tab-schedule">
+                        <h3>🕒 Daily Study & Preparation Schedule</h3>
+                        <div class="schedule-grid" id="schedule-grid"></div>
+                    </div>
+                </div>
+
+                <!-- Adaptive Loop Area -->
+                <hr class="separator">
+                <section class="feedback-section">
+                    <h3>🔄 Adaptive Feedback Loop</h3>
+                    <p>Use the form below to track your preparation progress. Entering completed milestones (e.g. 'Learned Linked Lists', 'CGPA updated to 8.2') will automatically recalculate your strategy and adjust your learning path.</p>
+                    
+                    <div id="milestones-history" class="milestones-history hidden">
+                        <b>Completed Milestones:</b>
+                        <ul id="milestones-list"></ul>
+                    </div>
+
+                    <div class="feedback-form">
+                        <input type="text" id="milestone-input" placeholder="Report a Completed Milestone (e.g., 'Finished Arrays & Strings on LeetCode')">
+                        <button type="button" id="update-roadmap-btn">Submit Progress & Recalculate Roadmap</button>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Welcome Info Area -->
+            <div id="welcome-message" class="dashboard-card welcome-card">
+                <p>👈 Enter your profile details in the sidebar and click <b>Generate Strategy & Roadmap</b> to begin your placement prep journey.</p>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

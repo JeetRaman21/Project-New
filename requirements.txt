@@ -1,3 +1,5 @@
 groq
-streamlit
 pydantic
+flask
+flask-cors
+streamlit

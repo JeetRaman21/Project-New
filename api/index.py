@@ -1,15 +1,36 @@
 import os
 import sys
-import subprocess
+import json
+from flask import Flask, request, jsonify
+from flask_cors import CORS
 
-# Add current directory to system path
+# Add root directory to path to import mentor_engine
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-def handler(request, response):
+from mentor_engine import get_mentor_guidance
+
+app = Flask(__name__)
+CORS(app)
+
+@app.route('/api/mentor', methods=['POST'])
+def mentor():
     try:
-        # Command to run streamlit headlessly on port 8501
-        cmd = ["streamlit", "run", "app.py", "--server.port", "8501", "--server.headless", "true"]
-        subprocess.Popen(cmd)
-        return {"statusCode": 200, "body": "Streamlit serverless bootstrap initiated."}
+        profile_data = request.json
+        if not profile_data:
+            return jsonify({"error": "No profile data provided"}), 400
+        
+        guidance = get_mentor_guidance(profile_data)
+        return jsonify(guidance), 200
     except Exception as e:
-        return {"statusCode": 500, "body": f"Failed to bootstrap: {str(e)}"}
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/health', methods=['GET'])
+def health():
+    return jsonify({"status": "ok", "message": "LPU Placement Mentor API is healthy"}), 200
+
+# Vercel entrypoint handler
+def handler(request, response):
+    return app(request, response)
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
